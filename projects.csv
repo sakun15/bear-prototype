@@ -1,0 +1,6 @@
+name,repo,type,lockfile
+requests,psf/requests,library,none
+flask,pallets/flask,library,uv.lock
+poetry,python-poetry/poetry,app,poetry.lock
+mitmproxy,mitmproxy/mitmproxy,app,uv.lock
+warehouse,pypi/warehouse,app,requirements/main.txt
