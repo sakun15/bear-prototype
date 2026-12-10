@@ -1,0 +1,8 @@
+# venv ka dabba
+.venv/
+# Python ka cache folder
+__pycache__/
+# Mac ki kachra file
+.DS_Store
+# token wali file
+.env
