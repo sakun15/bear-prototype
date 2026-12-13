@@ -1,0 +1,30 @@
+Kamzor matlab Scorecard score 4 se kam
+project | project score | dependencies | bug wali | kamzor | score missing
+requests | 7.7 | lockfile nahi, data missing | | |
+flask | 7.1 | 7 | 1 | 0 | 3 (43%)
+poetry | 3.1 | 53 | 1 | 3 | 13 (25%)
+mitmproxy | 6.4 | 45 | 2 | 5 | 13 (29%)
+warehouse | missing | 182 | 1 | 23 | 45 (25%)
+
+Kamzor matlab Scorecard score 5 se kam
+project | project score | dependencies | bug wali | kamzor | score missing
+requests | 7.7 | lockfile nahi, data missing | | |
+flask | 7.1 | 7 | 1 | 1 | 3 (43%)
+poetry | 3.1 | 53 | 1 | 14 | 13 (25%)
+mitmproxy | 6.4 | 45 | 2 | 10 | 13 (29%)
+warehouse | missing | 182 | 1 | 38 | 45 (25%)
+
+Shared dependencies jinme bug, kam score (5 se kam) ya missing score hai
+dependency | projects | bugs | score
+click | flask, mitmproxy, warehouse | 0 | missing
+jinja2 | flask, mitmproxy, warehouse | 0 | missing
+werkzeug | flask, mitmproxy, warehouse | 1 | 6
+certifi | mitmproxy, poetry, warehouse | 0 | missing
+blinker | flask, mitmproxy | 0 | missing
+colorama | flask, poetry | 0 | 4.1
+backports-zstd | mitmproxy, poetry | 0 | missing
+filelock | poetry, warehouse | 30 | 8.7
+h11 | mitmproxy, poetry | 0 | 4.4
+trove-classifiers | poetry, warehouse | 0 | 4.6
+pyasn1 | mitmproxy, warehouse | 8 | 5.9
+pyasn1-modules | mitmproxy, warehouse | 0 | missing

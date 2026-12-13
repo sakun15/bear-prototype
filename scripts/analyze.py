@@ -50,6 +50,5 @@ for d in sorted(used_by, key=lambda d: -len(used_by[d])):
         say(d + " | " + ", ".join(sorted(used_by[d])) + " | " + str(bugs) + " | " + d_rows[0]["dependency_score"])
 
 with open("results/summary.txt", "w") as f:
-    f.write("
-".join(lines) + "
-")
+    for line in lines:
+        print(line, file=f)
