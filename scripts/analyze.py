@@ -16,14 +16,14 @@ def number(x):
 
 projects = list(dict.fromkeys(r["project"] for r in rows))
 
-# Sawaal 2: har project ki dependencies mein kitni bug wali, kitni kamzor, kitni missing
+# Question 2: for each project, count dependencies with bugs, weak scores and missing scores
 for limit in (4, 5):
-    say("Kamzor matlab Scorecard score " + str(limit) + " se kam")
-    say("project | project score | dependencies | bug wali | kamzor | score missing")
+    say("Weak means a Scorecard score below " + str(limit))
+    say("project | project score | dependencies | with known bugs | weak | no score")
     for p in projects:
         deps = [r for r in rows if r["project"] == p]
         if deps[0]["dependency"] == "missing":
-            say(p + " | " + deps[0]["project_score"] + " | lockfile nahi, data missing | | |")
+            say(p + " | " + deps[0]["project_score"] + " | no lockfile, data missing | | |")
             continue
         scores = [number(r["dependency_score"]) for r in deps]
         buggy = sum(1 for r in deps if int(r["bugs"]) > 0)
@@ -33,12 +33,12 @@ for limit in (4, 5):
             + " | " + str(weak) + " | " + str(miss) + " (" + str(round(100 * miss / len(deps))) + "%)")
     say()
 
-# Sawaal 3: jo dependency 2 ya zyada projects mein hai aur usme bug ya kam score ya missing score hai
+# Question 3: dependencies used by 2 or more projects that have a bug, a low score or no score
 used_by = defaultdict(set)
 for r in rows:
     if r["dependency"] != "missing":
         used_by[r["dependency"]].add(r["project"])
-say("Shared dependencies jinme bug, kam score (5 se kam) ya missing score hai")
+say("Shared dependencies in 2 or more projects with a known bug, a score below 5, or no score")
 say("dependency | projects | bugs | score")
 for d in sorted(used_by, key=lambda d: -len(used_by[d])):
     if len(used_by[d]) < 2:

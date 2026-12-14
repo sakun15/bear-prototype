@@ -1,10 +1,10 @@
 import csv, json, os
 
-# 1. Pehle ke nateeje padho
+# 1. Read the earlier results
 repo_of = {r["package"].lower(): r["repo"] for r in csv.DictReader(open("data/repos.csv"))}
 score_of = {r["repo"]: r["score"] for r in csv.DictReader(open("data/scores.csv"))}
 
-# 2. Har project ki har runtime dependency ki ek row
+# 2. One row for every runtime dependency of every project
 rows = []
 for p in csv.DictReader(open("projects.csv")):
     project_score = score_of.get(p["repo"], "missing")
@@ -20,10 +20,10 @@ for p in csv.DictReader(open("projects.csv")):
             bugs = len(pkg.get("groups") or [])
             rows.append([p["name"], project_score, name, pkg["package"]["version"], bugs, repo, dep_score])
 
-# 3. Table likho
+# 3. Write the table
 os.makedirs("results", exist_ok=True)
 with open("results/table.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["project", "project_score", "dependency", "version", "bugs", "dependency_repo", "dependency_score"])
     w.writerows(rows)
-print(len(rows), "rows, results/table.csv mein")
+print(len(rows), "rows written to results/table.csv")

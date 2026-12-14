@@ -1,20 +1,20 @@
-Kamzor matlab Scorecard score 4 se kam
-project | project score | dependencies | bug wali | kamzor | score missing
-requests | 7.7 | lockfile nahi, data missing | | |
+Weak means a Scorecard score below 4
+project | project score | dependencies | with known bugs | weak | no score
+requests | 7.7 | no lockfile, data missing | | |
 flask | 7.1 | 7 | 1 | 0 | 3 (43%)
 poetry | 3.1 | 53 | 1 | 3 | 13 (25%)
 mitmproxy | 6.4 | 45 | 2 | 5 | 13 (29%)
 warehouse | missing | 182 | 1 | 23 | 45 (25%)
 
-Kamzor matlab Scorecard score 5 se kam
-project | project score | dependencies | bug wali | kamzor | score missing
-requests | 7.7 | lockfile nahi, data missing | | |
+Weak means a Scorecard score below 5
+project | project score | dependencies | with known bugs | weak | no score
+requests | 7.7 | no lockfile, data missing | | |
 flask | 7.1 | 7 | 1 | 1 | 3 (43%)
 poetry | 3.1 | 53 | 1 | 14 | 13 (25%)
 mitmproxy | 6.4 | 45 | 2 | 10 | 13 (29%)
 warehouse | missing | 182 | 1 | 38 | 45 (25%)
 
-Shared dependencies jinme bug, kam score (5 se kam) ya missing score hai
+Shared dependencies in 2 or more projects with a known bug, a score below 5, or no score
 dependency | projects | bugs | score
 click | flask, mitmproxy, warehouse | 0 | missing
 jinja2 | flask, mitmproxy, warehouse | 0 | missing

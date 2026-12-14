@@ -1,6 +1,6 @@
 import csv, json, urllib.request, urllib.error
 
-# 1. Saare repos: 5 projects ke + dependencies ke (missing chhod ke)
+# 1. All repos: the 5 projects and their dependencies, skipping missing ones
 repos = set()
 for row in csv.DictReader(open("projects.csv")):
     repos.add(row["repo"])
@@ -8,7 +8,7 @@ for row in csv.DictReader(open("data/repos.csv")):
     if row["repo"] != "missing":
         repos.add(row["repo"])
 
-# 2. Ek repo ka score. Pehle asli naam, 404 aaye toh chhote letters mein dobara
+# 2. Score of one repo. Try the exact name first, then lowercase if it gives 404
 def ask(name):
     url = "https://api.scorecard.dev/projects/github.com/" + name
     with urllib.request.urlopen(url, timeout=20) as r:
@@ -30,7 +30,7 @@ def get_score(repo):
     except Exception:
         return "missing", "", "error"
 
-# 3. Har repo ka score CSV mein, missing ki wajah ke saath
+# 3. Write every score to a CSV, with the reason when it is missing
 rows = [(repo, *get_score(repo)) for repo in sorted(repos)]
 with open("data/scores.csv", "w", newline="") as f:
     w = csv.writer(f)
@@ -38,5 +38,5 @@ with open("data/scores.csv", "w", newline="") as f:
     w.writerows(rows)
 
 missing = [r for r in rows if r[1] == "missing"]
-print(len(rows), "repos,", len(rows) - len(missing), "score mila,", len(missing), "missing")
-print("missing ki wajah:", {reason: sum(1 for r in missing if r[3] == reason) for reason in set(r[3] for r in missing)})
+print(len(rows), "repos,", len(rows) - len(missing), "with a score,", len(missing), "missing")
+print("missing reasons:", {reason: sum(1 for r in missing if r[3] == reason) for reason in set(r[3] for r in missing)})

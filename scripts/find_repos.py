@@ -1,13 +1,13 @@
 import csv, glob, json, urllib.request
 
-# 1. Saare runtime SBOMs se Python packages ke naam
+# 1. Names of all Python packages in the runtime SBOMs
 names = set()
 for f in glob.glob("data/sbom-runtime/*.cdx.json"):
     for c in json.load(open(f)).get("components", []):
         if c.get("purl", "").startswith("pkg:pypi/"):
             names.add(c["name"].lower())
 
-# 2. In link naamon ko pehle dekho
+# 2. Link names to check first
 PREFERRED = ["source", "source code", "code", "repository", "github", "homepage", "home"]
 
 def find_repo(name):
@@ -25,7 +25,7 @@ def find_repo(name):
                 return parts[0] + "/" + parts[1].split("#")[0].removesuffix(".git")
     return "missing"
 
-# 3. Har package ka repo dhoondho aur CSV mein likho
+# 3. Find the repo of every package and write a CSV
 rows = [(n, find_repo(n)) for n in sorted(names)]
 with open("data/repos.csv", "w", newline="") as f:
     w = csv.writer(f)
@@ -33,5 +33,5 @@ with open("data/repos.csv", "w", newline="") as f:
     w.writerows(rows)
 
 missing = [n for n, r in rows if r == "missing"]
-print(len(rows), "packages,", len(rows) - len(missing), "repo mila,", len(missing), "missing")
+print(len(rows), "packages,", len(rows) - len(missing), "with a GitHub repo,", len(missing), "missing")
 print("missing:", missing)
