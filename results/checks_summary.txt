@@ -1,0 +1,20 @@
+Scorecard checks for 170 repos. Low means a check score below 5. -1 means Scorecard could not decide.
+check | repos with a result | low | percent low | could not decide
+CII-Best-Practices | 170 | 157 | 92% | 0
+Branch-Protection | 101 | 84 | 83% | 69
+Signed-Releases | 42 | 33 | 79% | 128
+SAST | 163 | 118 | 72% | 6
+Fuzzing | 170 | 113 | 66% | 0
+Pinned-Dependencies | 161 | 104 | 65% | 9
+Code-Review | 169 | 105 | 62% | 1
+Token-Permissions | 161 | 82 | 51% | 9
+Security-Policy | 170 | 70 | 41% | 0
+Maintained | 170 | 50 | 29% | 0
+CI-Tests | 11 | 1 | 9% | 0
+Dependency-Update-Tool | 12 | 1 | 8% | 0
+Vulnerabilities | 12 | 1 | 8% | 0
+License | 170 | 7 | 4% | 0
+Binary-Artifacts | 170 | 4 | 2% | 0
+Dangerous-Workflow | 161 | 1 | 1% | 9
+Packaging | 82 | 0 | 0% | 88
+Contributors | 11 | 0 | 0% | 0

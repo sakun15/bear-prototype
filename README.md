@@ -44,6 +44,16 @@ A good score for a package does not mean the version in use is safe. filelock ha
 
 A lot of data is missing. In each project, between 25 and 43 percent of the dependencies have no score. With only 5 projects this is a first look, not a final answer.
 
+Question 1: which Scorecard checks are low most often
+
+I also looked at the separate Scorecard checks for the 170 repos that have a score. I called a check low if it scores below 5. When a check returns minus 1, Scorecard could not decide, and I counted those apart.
+
+The checks that are low most often are CII-Best-Practices (157 of 170 repos), Branch-Protection (84 of 101 with a result), SAST (118 of 163), Fuzzing (113 of 170), Pinned-Dependencies (104 of 161) and Code-Review (105 of 169). The checks that are almost never low are License, Binary-Artifacts and Dangerous-Workflow.
+
+Some checks could not decide for many repos. Signed-Releases had a result for only 42 repos and Branch-Protection for 101. Four checks, CI-Tests, Dependency-Update-Tool, Vulnerabilities and Contributors, came back for only 11 or 12 repos, so I do not draw conclusions from them.
+
+All these repos are Python packages, so this does not show whether the gaps differ between ecosystems. The full list is in results/checks_summary.txt.
+
 Shared packages
 
 click, jinja2 and werkzeug are used by 3 of the 4 projects that have data. click and jinja2 have no Scorecard score at all. The full list is in results/summary.txt.
@@ -84,6 +94,6 @@ How to run
 
 You need Python 3.11 or newer, git, Syft, osv-scanner and uv. The scripts use only the Python standard library.
 
-First clone the 5 projects and make a list of runtime packages for each one in data/runtime. For flask and mitmproxy I used uv export, for poetry the main group in poetry.lock, and for warehouse requirements/main.txt. Then make the SBOMs with Syft and scan them with osv-scanner. Then run the four scripts in the scripts folder in this order: find_repos.py, get_scores.py, build_table.py, analyze.py. The results go into the results folder.
+First clone the 5 projects and make a list of runtime packages for each one in data/runtime. For flask and mitmproxy I used uv export, for poetry the main group in poetry.lock, and for warehouse requirements/main.txt. Then make the SBOMs with Syft and scan them with osv-scanner. Then run the four scripts in the scripts folder in this order: find_repos.py, get_scores.py, build_table.py, analyze.py, get_checks.py. The results go into the results folder.
 
 The folders data/sbom and data/osv keep my first scan, from before I removed the testing tools. I kept them to show the difference.
