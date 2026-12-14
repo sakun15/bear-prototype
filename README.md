@@ -24,7 +24,7 @@ Finally I joined everything into one table and counted the results.
 
 Results
 
-I called a dependency weak if its Scorecard score is below 5. I also tried a stricter line of 4 to see if the picture changes.
+I called a dependency weak if its Scorecard score is below 5. I also tried a stricter line of 4 to see if the picture changes. I called a project good if its own score is 6 or more. That makes requests, flask and mitmproxy good, but requests has no dependency data.
 
 requests has a score of 7.7. It has no lockfile, so there is no dependency data.
 
@@ -54,7 +54,7 @@ Wherever I could not find data I wrote missing. I never counted it as 0 or as sa
 
 requests has no lockfile. Libraries usually give only a range of versions, so the exact versions users get are not known.
 
-16 of 244 packages have no GitHub link on PyPI. Some are on SourceForge or GitLab, some link only to a website, and one has no links at all.
+16 of 244 packages have no GitHub link on PyPI. I opened 6 of them by hand. Some are on SourceForge or GitLab, some link only to a website, and one has no links at all.
 
 48 of 218 repos have no Scorecard result. This includes warehouse itself and well known repos like pallets/click.
 
@@ -84,6 +84,6 @@ How to run
 
 You need Python 3.11 or newer, git, Syft, osv-scanner and uv. The scripts use only the Python standard library.
 
-Make the SBOMs with Syft and scan them with osv-scanner. Then run the four scripts in the scripts folder in this order: find_repos.py, get_scores.py, build_table.py, analyze.py. The results go into the results folder.
+First clone the 5 projects and make a list of runtime packages for each one in data/runtime. For flask and mitmproxy I used uv export, for poetry the main group in poetry.lock, and for warehouse requirements/main.txt. Then make the SBOMs with Syft and scan them with osv-scanner. Then run the four scripts in the scripts folder in this order: find_repos.py, get_scores.py, build_table.py, analyze.py. The results go into the results folder.
 
 The folders data/sbom and data/osv keep my first scan, from before I removed the testing tools. I kept them to show the difference.
